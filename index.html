@@ -626,7 +626,7 @@ for(let i=0;i<7;i++)box(4,.32,.4-i*1.2,.9,.1,1.12,i%2?'#6d4a35':'#75513b');for(l
   for(let z=-1057.5;z<1297;z+=5){if(nx(z<0?Math.floor(z/10)*10+5:Math.floor(z/10)*10+5)<13)continue;for(const s of[-1,1]){if(GAP(s,z))continue;st(0,s*6.9,.14,z,5,'#e0ab1d',.016);st('walk',s*9.6,3.9,z,5.05,0,.05);st(0,s*7.6,.2,z,5.05,'#c9c6be',.09)}}for(let z=-1055;z<1295;z+=10){if(nx(z)<13)continue;st(0,.22,.13,z,10,'#e0ab1d',.016);st(0,-.22,.13,z,10,'#e0ab1d',.016)}
   for(let z=-1055;z<1295;z+=4)if(nx(z)>12&&!(MX.fenceGap||[]).some(q=>Math.abs(z-q[0])<q[1]))ST.fence.push(GX(z)*10,z*10,1);
   for(let z=-1050;z<1290;z+=10)for(const s of[-1,1]){if(nx(z)<14||GAP(s,z))continue;const x=GX(z)+s*8.6;if((z+1050)%40===20)ST.lamps.push(x*10,z*10,s>0?-90:90);else ST.trees.push(x*10,z*10)}
-  for(const q of XS)for(const e of[-13,13])for(let o=-6.6;o<7;o+=1)st(0,o,.5,q+e,3.4,'#eceae4',.018);
+  for(const q of XS)if(q!==-123)for(const e of[-13,13])for(let o=-6.6;o<7;o+=1)st(0,o,.5,q+e,3.4,'#eceae4',.018);
   for(const L of LS.values()){const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(L.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(L.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(L.u,2));add(g,L.m,0,0,0,0,0)}}
  const wallG=mg([[cb,mx(0,.6,0,.45,1.2,4),'#9a958a'],[cb,mx(0,3,0,.16,3.7,3.9),'#7f8580'],...[0,1,2,3,4,5,6].map(i=>[cb,mx(0,1.4+i*.52,0,.24,.06,3.9),'#5f655f']),[cb,mx(0,3.1,2,.32,6,.2),'#6a4a34'],[cb,mx(.35,5.35,0,.14,1.3,3.9,0,0,-.6),'#6b5f50']]),
   barrG=mg([[cb,mx(0,.45,-1,.42,.9,1.9),'#e2572b'],[cb,mx(0,.45,1,.42,.9,1.9),'#eeeae2'],[cb,mx(0,.08,-1,.62,.16,1.9),'#e2572b'],[cb,mx(0,.08,1,.62,.16,1.9),'#eeeae2']]),
