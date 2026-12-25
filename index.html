@@ -710,7 +710,7 @@ for(let i=0;i<7;i++)box(4,.32,.4-i*1.2,.9,.1,1.12,i%2?'#6d4a35':'#75513b');for(l
  // 석남역 길주로 고가: 선형과 이음매는 항공사진, 옹벽·난간·철망은 로드뷰 2026-08
  const ozc=x=>{const c=[[138,394],[190,393.8],[290,393.5],[385,391.8],[452,391],[510,389.3],[570,387],[640,386.6]];for(let i=1;i<c.length;i++)if(x<=c[i][0]||i===c.length-1){const u=(x-c[i-1][0])/(c[i][0]-c[i-1][0]);return c[i-1][1]+(c[i][1]-c[i-1][1])*u}};
  const OQ={v:2,w:8.5};
- {const g0=HT(139,394),K=[[139,g0+.04],[164,HT(164,393.9)+.04],[192,HT(192,393.8)+.05],[325,22.4],[385,26],[451,26.4],[510,26.3],[565,HT(565,387)+.75],[606,HT(606,386.7)+.03]],P=[],Q=[];
+ {const g0=HT(139,394),K=[[139,g0+.04],[164,HT(164,393.9)+.04],[192,HT(192,393.8)+.05],[325,22.4],[385,26],[451,27.4],[510,28.5],[536,27.9],[575,26.5],[606,HT(606,386.7)+.03]],P=[],Q=[];
   for(let x=139;x<=606.01;x+=467/60){let y=0;for(let i=1;i<K.length;i++)if(x<=K[i][0]+.02){const u=(x-K[i-1][0])/(K[i][0]-K[i-1][0]);y=K[i-1][1]+(K[i][1]-K[i-1][1])*u;break}P.push([x,Math.max(y,HT(x,ozc(x))+.03)])}
   for(let t=0;t<3;t++)for(let i=1;i<P.length-1;i++)P[i][1]=Math.max(HT(P[i][0],ozc(P[i][0]))+.03,(P[i-1][1]+2*P[i][1]+P[i+1][1])/4);OQ.p=P;
   const bx=(off,y0,h,w,col,f)=>{for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,e]=P[i],xm=(a+c)/2;if(f&&!f(xm,(b+e)/2-HT(xm,ozc(xm)),i))continue;const F=typeof off==='function',z=ozc(a)+(F?off(a):0),Z=ozc(c)+(F?off(c):0),l=Math.hypot(c-a,e-b,Z-z),q=new T.Matrix4().makeRotationFromEuler(new T.Euler(0,-Math.atan2(Z-z,c-a),Math.atan2(e-b,c-a),'YXZ'));q.scale(V(l+.06,h,w)).setPosition(xm,(b+e)/2+y0,(z+Z)/2+(F?0:off));Q.push([q,col])}},
@@ -724,6 +724,9 @@ for(let i=0;i<7;i++)box(4,.32,.4-i*1.2,.9,.1,1.12,i%2?'#6d4a35':'#75513b');for(l
   bx(0,-.7,.9,15.4,'#aaa79d',br);for(const s of[-1,1])bx(s*7.9,-.45,.6,1.1,'#b7b4aa',br);for(const o of[-5.4,-1.8,1.8,5.4])bx(o,-1.45,.8,1.1,'#9d9a90',br);
   // 옹벽
   for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,e]=P[i],x=(a+c)/2;if(br(x))continue;const z=ozc(x),g=Math.min(HT(a,z-9),HT(c,z+9),HT(x,z))-.8,y=Math.min(b,e)-.2;if((b+e)/2-HT(x,z)>.25){Q.push([new T.Matrix4().makeScale(c-a+.08,y-g,16.8).setPosition(x,(y+g)/2,z),i%2?'#b9b6ac':'#b4b1a7'])}}
+  // 동쪽 옹벽: 콘크리트 판 이음과 검은 물때
+  {const sd=seed;const[c,g]=mk(1024,256);g.fillStyle='#b8a684';g.fillRect(0,0,1024,256);for(let i=0;i<8;i++)for(let j=0;j<3;j++){g.fillStyle=shade('#b8a684',(R()-.5)*.09);g.fillRect(i*128+(j&1)*64,j*85,126,83)}for(let i=0;i<240;i++){const x=R()*1024,h=rr(30,190),q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'rgba(38,32,24,.42)');q.addColorStop(1,'rgba(38,32,24,0)');g.fillStyle=q;g.fillRect(x,(R()*3|0)*85,rr(2,12),h)}g.fillStyle='#3a342a';for(let j=0;j<4;j++)g.fillRect(0,j*85-2,1024,3);for(let i=0;i<8;i++)for(let j=0;j<3;j++)g.fillRect(i*128+(j&1)*64,j*85,3,85);
+   const t=tex(c,1),m=new T.MeshLambertMaterial({map:t,side:2}),yy=x=>{for(let i=1;i<P.length;i++)if(x<=P[i][0])return P[i][1];return 0};for(const s of[-1,1]){const A=[],N=[],U=[],I=[];let n=0;for(let x=510;x<=600;x+=3){const z=ozc(x)+s*8.62,y=yy(x)-.12,b=Math.min(HT(x,z)-.4,y);A.push(x,b,z,x,y,z);N.push(0,0,s,0,0,s);U.push((x-510)/16,(b-y)/5,(x-510)/16,1);if(n)I.push(n*2-2,n*2,n*2-1,n*2-1,n*2,n*2+1);n++}const q=new T.BufferGeometry;q.setAttribute('position',new T.Float32BufferAttribute(A,3));q.setAttribute('normal',new T.Float32BufferAttribute(N,3));q.setAttribute('uv',new T.Float32BufferAttribute(U,2));q.setIndex(I);const o=new T.Mesh(q,m);o.receiveShadow=true;o.userData.t=1;sc.add(o)}seed=sd}
   // 이음매 자리 기둥
   OQ.o=[];for(const x of[327,356,384.4,451,480,508]){const z=ozc(x),g=HT(x,z);let y=0;for(let i=1;i<P.length;i++)if(x<=P[i][0]){y=P[i][1];break}for(const o of[-5.5,0,5.5]){OQ.o.push([x,z+o,.8,.8]);const m=new T.Mesh(cc(.5,.5,16),new T.MeshLambertMaterial({color:'#aeaba1'}));m.position.set(x,(g-.5+y-2.2)/2,z+o);m.scale.set(1.3,y-2.2-g+.5,1.3);m.castShadow=m.receiveShadow=true;m.userData.t=1;sc.add(m)}Q.push([new T.Matrix4().makeScale(1.5,.8,15).setPosition(x,y-2.2,z),'#a5a298'])}
   // 다리 아래 초록 철망
@@ -732,8 +735,7 @@ for(let i=0;i<7;i++)box(4,.32,.4-i*1.2,.9,.1,1.12,i%2?'#6d4a35':'#75513b');for(l
   const M=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshLambertMaterial({}),Q.length),C=new T.Color;Q.forEach(([q,c],i)=>{M.setMatrixAt(i,q);M.setColorAt(i,C.set(c))});M.frustumCulled=false;M.castShadow=M.receiveShadow=true;M.userData.t=1;sc.add(M);DECK.push(OQ)}
  // 길주로 동쪽 끝 도로 차선
  {const zc=x=>x<768?387.2-(x-645)*.05:381-(x-768)*.082,B2=(x0,x1,o,w,c,d)=>{for(let x=x0;x<x1;x+=d?10:6){const l=d?5:6.05,a=x+l/2;if(a>x1)break;box(a,.03,zc(a)+o,l,.02,w,c,null,0,Math.atan2(zc(x)-zc(x+l),l))}};
-  for(const o of[-.17,.17])B2(646,780,o,.13,'#e0ab1d');for(const s of[-1,1]){for(const o of[3.5,6.8,10.1])B2(652,885,s*o+(s<0?0:.6),.13,'#ecebe4',1);B2(646,890,s*13.4,.13,'#e0ab1d')}
-  B2(655,745,-2,.4,'#4fc3bd');B2(655,745,-5.2,.4,'#4fc3bd');B2(655,745,-8.4,.4,'#e58aa8');}
+  }
  const DU=(d,x,z)=>d.v===3?[z,x-d.c(z)]:d.c&&!d.v?[x,z-d.c(x)]:d.v===2?[x,z-ozc(x)]:d.v?[z,x-ocx(z)]:[x,z-d.z];
  // 루원지하차도와 봉오대로 육교: 위치는 항공사진, 모양은 로드뷰 2026-08
  const TRS=[...TRN.W,...TRN.E,...TRN.N,...TRN.S],TRZ=s=>(x,k)=>{const u=(x-s[0])/(s[1]-s[0]);return s[2+k*2]+(s[3+k*2]-s[2+k*2])*u};
@@ -1256,7 +1258,7 @@ for(const t of['visibilitychange','fullscreenchange'])document.addEventListener(
   me=(g,k)=>{g.save();g.translate(pos.x,pos.z);g.rotate(-yaw);g.scale(k,k);g.fillStyle='#d8321f';g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.moveTo(0,-7);g.lineTo(4.6,5);g.lineTo(0,2.6);g.lineTo(-4.6,5);g.closePath();g.fill();g.stroke();g.restore()};
  // 임시 표시: 완성 구역 (다 끝나면 이 파일만 빼면 됨). 2=건물까지 로드뷰 대조, 1=일부만
  const ZONES=[[2,'강남로',[-27,-120,28,-120,28,1.5,38,1.5,38,62,-14,62,-14,1.5,-27,1.5]],[2,'석남역 앞 길주로',[35,330,337,350,337,384,358,384,358,426,337,434,284,443,130,440,37,436]],[2,'가정로 북쪽',[37,14,53,2,72,2,72,-32,101,-33,101,2,117,14,118,44,96,46,96,103,102,104,103,138,58,138,50,114,43,76,37,26]],[2,'',[28,-45,53,-45,53,2,28,2]],
-  ...(MX.zones||[]),[1,'인천대로',null],[2,'강남시장',[-90,-256,-7,-256,-7,-353,1,-353,3,-256,26,-256,26,-246,4,-246,4,-126,-4,-126,-6,-246,-90,-244]],[2,'정서진중앙시장',[57,-988,370,-992,370,-979,57,-975]],[1,'길주로 고가·터널',[358,376,893,342,893,398,650,404,358,404]],[1,'봉오대로·루원지하차도',[-545,-1665,460,-1668,890,-1702,1262,-1660,1262,-1610,890,-1640,460,-1642,-545,-1628]]];
+  ...(MX.zones||[]),[1,'인천대로',null],[2,'강남시장',[-90,-256,-7,-256,-7,-353,1,-353,3,-256,26,-256,26,-246,4,-246,4,-126,-4,-126,-6,-246,-90,-244]],[2,'정서진중앙시장',[57,-988,370,-992,370,-979,57,-975]],[2,'길주로 고가·터널',[358,376,893,342,893,398,650,404,358,404]],[1,'봉오대로·루원지하차도',[-545,-1665,460,-1668,890,-1702,1262,-1660,1262,-1610,890,-1640,460,-1642,-545,-1628]]];
  for(const z of ZONES)if(!z[2]){z[2]=[];for(let q=-930;q<=1370;q+=50)z[2].push(hwx(HWE,q)+9,q);for(let q=1370;q>=-775;q-=50)z[2].push(hwx(HWW,q)-9,q)}
  let zOn=true;const zoneT=(g,k,big)=>{if(!zOn)return;for(const[c,n,p]of ZONES){g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fillStyle=c===2?'rgba(22,170,80,.38)':'rgba(240,180,20,.34)';g.fill();g.strokeStyle=c===2?'#0d8a3e':'#c98a00';g.lineWidth=2/k;g.stroke()}
   if(big&&k>.28)for(const[c,n,p]of ZONES){if(!n)continue;let x=0,z=0,m=p.length/2;for(let i=0;i<p.length;i+=2){x+=p[i]/m;z+=p[i+1]/m}g.font=`700 ${13/k}px "Gothic A1",sans-serif`;g.textAlign='center';g.lineWidth=4/k;g.lineJoin='round';g.strokeStyle=c===2?'#0b5f2c':'#6b4a00';if(n==='석남역 앞 길주로')z+=26/k;g.strokeText(n,x,z);g.fillStyle='#fff';g.fillText(n,x,z)}};
