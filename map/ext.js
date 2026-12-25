@@ -88,6 +88,7 @@ window.MAPEXT={
   for(const[k,n]of[['trees',2],['weed',2],['poles',3],['lamps',3],['hedge',3],['wall',3]])cut0(S,k,n,(x,z)=>x>371&&x<390&&z>-1108&&z<-1024);cut0(S,'cars',3,(x,z)=>x>355&&x<380&&z>-1108&&z<-1024);
   S.trees.push(...this.NM.flatMap(([x,z])=>[Math.round(x*10),Math.round(z*10)]));S.lamps.push(3770,-10250,90,3770,-10490,90,3770,-10798,90,3770,-10990,90);
   cut0(S,'cars',3,(x,z)=>x>388&&x<402&&z>-1112&&z<-1046);S.cars.push(4059,-10700,184);
+  cut0(S,'zebra',4,(x,z)=>x>380&&x<395&&[-395.5,-184.3,-155.8,0].some(q=>Math.abs(z-q)<1));cut0(S,'cars',3,(x,z)=>Math.abs(x-389.3)<2&&Math.abs(z+182.5)<2||Math.abs(x-405.4)<1&&Math.abs(z-324)<1);S.cars.push(3878,-1720,1,4072,3240,1);
   // 가남로 서쪽 새 건물 앞과 방호벽 자리
   for(const[k,n]of[['trees',2],['weed',2],['poles',3],['lamps',3],['hedge',3],['wall',3],['cars',3]])cut0(S,k,n,(x,z)=>x>366&&x<380&&z>-694&&z<-637||x>385.3&&x<387.8&&z>-738&&z<-638);
   // 가정로 남쪽: 횡단보도는 z 209 가 실제 자리
