@@ -1305,7 +1305,7 @@ for(let i=0;i<7;i++)box(4,.32,.4-i*1.2,.9,.1,1.12,i%2?'#6d4a35':'#75513b');for(l
    BY=HT(77,-1)+.03;cyl(77.6,3.4,.4,.35,6.8,.35,'#b9bcbb');box(77.6,6.4,.4,.5,3.2,2.2,'#c0202c');sg(L(77.6,.4,Math.PI/2),'가전마트',0,6.4,2,1,'#c0202c','#fff',{z:.27,d:.03,two:1})}
 
 
-  MX.build?.({T,V,SD,L,add,mat,box,cyl,sph,put,reg,HT,sg,win,row,shopf,aw,rib,pot,R,rr,pick,FJ,KA,rb,blk,sc,by:v=>v===undefined?BY:BY=v});
+  MX.build?.({T,V,SD,L,add,mat,box,cyl,sph,put,reg,HT,sg,win,row,shopf,aw,rib,pot,R,rr,pick,FJ,KA,rb,blk,sc,by:v=>v===undefined?BY:BY=v});if(MX.nz){let i=0;const e=[0,0,0];for(const v of MX.nz){i+=v>>3;const f=v&7,b=SB.box[i];if(!b)break;const m=b[0].elements,a=(f>>1)*4,l=Math.hypot(m[a],m[a+1],m[a+2])||1,q=(f&1?1:-1)*.009/l;for(const k of[0,1,2])m[12+k]+=m[a+k]*q}}
   board.end();
   {const S=2048,CL=90,cells={},T0=[];for(const o of sc.children)if(o.isMesh&&!o.isInstancedMesh&&o.material&&!Array.isArray(o.material)&&o.material.userData.wl&&o.geometry.type==='PlaneGeometry'){(cells[Math.floor(o.position.x/CL)+','+Math.floor(o.position.z/CL)]??=[]).push(o);T0.push(o)}
    let cur=null;const A=[],nw=()=>{cur={m:new T.MeshLambertMaterial(),os:[],jobs:[],x:0,y:0,h:0};A.push(cur)};nw();
@@ -1385,7 +1385,7 @@ for(const t of['visibilitychange','fullscreenchange'])document.addEventListener(
  const ZONES=[[2,'강남로',[-27,-120,28,-120,28,1.5,38,1.5,38,62,-14,62,-14,1.5,-27,1.5]],[2,'석남역 앞 길주로',[35,330,337,350,337,384,358,384,358,426,337,434,284,443,130,440,37,436]],[2,'가정로 북쪽',[37,14,53,2,72,2,72,-32,101,-33,101,2,117,14,118,44,96,46,96,103,102,104,103,138,58,138,50,114,43,76,37,26]],[2,'',[28,-45,53,-45,53,2,28,2]],
   ...(MX.zones||[]),[2,'인천대로',null],[2,'강남시장',[-90,-256,-7,-256,-7,-353,1,-353,3,-256,26,-256,26,-246,4,-246,4,-126,-4,-126,-6,-246,-90,-244]],[2,'정서진중앙시장',[57,-988,370,-992,370,-979,57,-975]],[2,'길주로 고가·터널',[358,376,893,342,893,398,650,404,358,404]],[2,'봉오대로·루원지하차도',[-545,-1665,460,-1668,890,-1702,1262,-1660,1262,-1610,890,-1640,460,-1642,-545,-1628]]];
  for(const z of ZONES)if(!z[2]){z[2]=[];for(let q=-930;q<=1370;q+=50)z[2].push(hwx(HWE,q)+9,q);for(let q=1370;q>=-775;q-=50)z[2].push(hwx(HWW,q)-9,q)}
- let zOn=true;const zoneT=(g,k,big)=>{if(!zOn)return;for(const[c,n,p]of ZONES){g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fillStyle=c===2?'rgba(22,170,80,.38)':'rgba(240,180,20,.34)';g.fill();g.strokeStyle=c===2?'#0d8a3e':'#c98a00';g.lineWidth=2/k;g.stroke()}
+ let zOn=true;const zoneT=(g,k,big)=>{if(!zOn)return;const U=MX.zu;if(U){g.beginPath();for(const p of U){for(let i=0;i<p.length;i+=2)i?g.lineTo(p[i],p[i+1]):g.moveTo(p[0],p[1]);g.closePath()}g.fillStyle='rgba(22,170,80,.38)';g.fill('evenodd');g.strokeStyle='#0d8a3e';g.lineWidth=2/k;g.stroke()}for(const[c,n,p]of ZONES){if(U&&c===2)continue;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fillStyle=c===2?'rgba(22,170,80,.38)':'rgba(240,180,20,.34)';g.fill();g.strokeStyle=c===2?'#0d8a3e':'#c98a00';g.lineWidth=2/k;g.stroke()}
   if(0)for(const[c,n,p]of ZONES){if(!n)continue;let x=0,z=0,m=p.length/2;for(let i=0;i<p.length;i+=2){x+=p[i]/m;z+=p[i+1]/m}g.font=`700 ${13/k}px "Gothic A1",sans-serif`;g.textAlign='center';g.lineWidth=4/k;g.lineJoin='round';g.strokeStyle=c===2?'#0b5f2c':'#6b4a00';if(n==='석남역 앞 길주로')z+=26/k;g.strokeText(n,x,z);g.fillStyle='#fff';g.fillText(n,x,z)}};
  // ---------- 실내: 문 앞에서 들어가기. 실내는 로드뷰에 없어 업종에 맞춰 꾸민 것 ----------
  let INS=null;
